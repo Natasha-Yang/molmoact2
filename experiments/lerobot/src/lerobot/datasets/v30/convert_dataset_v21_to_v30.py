@@ -57,6 +57,7 @@ import pyarrow as pa
 import tqdm
 from datasets import Dataset, Features, Image
 from huggingface_hub import HfApi, snapshot_download
+from huggingface_hub.errors import HfHubHTTPError
 from requests import HTTPError
 
 from lerobot.datasets.compute_stats import aggregate_stats
@@ -474,21 +475,23 @@ def convert_dataset(
     # Set root based on whether local dataset path is provided
     use_local_dataset = False
     root = HF_LEROBOT_HOME / repo_id if root is None else Path(root)
-    if root.exists():
-        validate_local_dataset_version(root)
-        use_local_dataset = True
-        print(f"Using local dataset at {root}")
 
     old_root = root.parent / f"{root.name}_old"
     new_root = root.parent / f"{root.name}_v30"
 
-    # Handle old_root cleanup if both old_root and root exist
+    # Recover from a previous interrupted run: restore the original v2.1 dataset
+    # from old_root before validating, so a leftover converted root is replaced.
     if old_root.is_dir() and root.is_dir():
         shutil.rmtree(str(root))
         shutil.move(str(old_root), str(root))
 
     if new_root.is_dir():
         shutil.rmtree(new_root)
+
+    if root.exists():
+        validate_local_dataset_version(root)
+        use_local_dataset = True
+        print(f"Using local dataset at {root}")
 
     if not use_local_dataset:
         snapshot_download(
@@ -511,7 +514,7 @@ def convert_dataset(
         hub_api = HfApi()
         try:
             hub_api.delete_tag(repo_id, tag=CODEBASE_VERSION, repo_type="dataset")
-        except HTTPError as e:
+        except (HTTPError, HfHubHTTPError) as e:
             print(f"tag={CODEBASE_VERSION} probably doesn't exist. Skipping exception ({e})")
             pass
         hub_api.delete_files(

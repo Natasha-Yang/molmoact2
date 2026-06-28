@@ -11,8 +11,6 @@ _REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
-import debugpy
-
 from omegaconf import omegaconf, OmegaConf
 from launch_scripts.data_mixtures import TAG_METADATA_BY_TAG
 from launch_scripts.lerobot_utils.env import (
@@ -444,6 +442,8 @@ def main():
 
     if args.debugger:
         if os.environ.get("RANK", "0") == "0":
+            import debugpy
+
             # Listen on port 5678 (adjust if needed)
             debugpy.listen(("172.17.0.1", 5678))
             print("Debugger is listening on port 5678. Waiting for client to attach...")
