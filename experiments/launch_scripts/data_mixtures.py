@@ -5,6 +5,7 @@ from typing import Callable, Dict, List, Optional, Sequence, Tuple
 from launch_scripts.data_constants import (
     SO100_SO101_MOLMOACT2,
     YAM_BIMANUAL_MOLMOACT2,
+    ALOHA_AGILEX_MOLMOACT2,
 )
 
 TAG_METADATA_BY_TAG: Dict[str, Dict[str, object]] = {}
@@ -389,6 +390,26 @@ def build_molmoact2_so100_so101() -> Tuple[List[RawMixtureEntry], Dict[str, Dict
     )
 
 
+def build_molmoact2_aloha() -> Tuple[List[RawMixtureEntry], Dict[str, Dict[str, object]]]:
+    return build_single_lerobot_mixture(
+        name="aloha",
+        tag="aloha_agilex_molmoact2",
+        repo_ids=ALOHA_AGILEX_MOLMOACT2,
+        action_key="action",
+        state_keys=["observation.state"],
+        camera_keys=[
+            "observation.images.cam_high",
+            "observation.images.cam_left_wrist",
+            "observation.images.cam_right_wrist"
+        ],
+        normalize_gripper=False,
+        setup_type="aloha-agilex robotic arms in molmoact2",
+        control_mode="absolute joint pose",
+        action_horizon=30,
+        n_action_steps=30,
+    )
+
+
 MOLMOACT2_LEROBOT_MIXTURES: Dict[str, MixtureBuilder] = {
     "pre_post_train": build_molmoact2_pre_post_train,
     "droid": build_molmoact2_droid,
@@ -396,4 +417,5 @@ MOLMOACT2_LEROBOT_MIXTURES: Dict[str, MixtureBuilder] = {
     "libero_goal": build_molmoact2_libero_goal,
     "yam": build_molmoact2_yam,
     "so100_so101": build_molmoact2_so100_so101,
+    "aloha": build_molmoact2_aloha,
 }

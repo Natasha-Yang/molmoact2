@@ -2898,3 +2898,7 @@ SO100_SO101_MOLMOACT2 = [
     for repo in SO100_SO101_MOLMOACT2_V1
     if repo not in set(SO100_SO101_FILTERED)
 ]
+
+ALOHA_AGILEX_MOLMOACT2 = [
+    "NatashaYang/robotwin_lerobot_dataset",
+]
