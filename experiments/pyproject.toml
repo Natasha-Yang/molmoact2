@@ -38,7 +38,7 @@ dependencies = [
     "accelerate",
     "imageio",
     "imageio[pyav]",
-    "decord2",
+    "decord",
     "av",
     "moviepy",
     "ffmpeg-python",

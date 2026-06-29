@@ -85,7 +85,7 @@ dependencies = [
     "wandb>=0.24.0,<0.25.0",
     "draccus==0.10.0", # TODO: Relax version constraint
     "gymnasium>=1.1.1,<2.0.0",
-    "rerun-sdk>=0.24.0,<0.27.0",
+    # "rerun-sdk>=0.24.0,<0.27.0",  # Fir: no installable wheel (Rust pkg; PyPI manylinux rejected by gentoo platform). Viz-only, not on the training path.
 
     # Support dependencies
     "deepdiff>=7.0.1,<9.0.0",
