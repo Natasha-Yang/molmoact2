@@ -2363,7 +2363,7 @@ class Trainer:
         if sys_metrics:
             self.log_metrics_to_console("Pre-train system metrics", sys_metrics)
             if wandb.run is not None:
-                wandb.log(sys_metrics, step=0)
+                wandb.log(sys_metrics, step=self.global_step)
 
         lerobot_sampling_metrics = lerobot_tag_sampling_rate_metrics(
             self.cfg.data.kwargs_mixture,
@@ -2373,7 +2373,7 @@ class Trainer:
         if lerobot_sampling_metrics:
             self.log_metrics_to_console("LeRobot tag sampling rates (actual)", lerobot_sampling_metrics)
             if wandb.run is not None:
-                wandb.log(lerobot_sampling_metrics, step=0)
+                wandb.log(lerobot_sampling_metrics, step=self.global_step)
 
         # Python Profiler stuff
         if self.cfg.python_profiling:
