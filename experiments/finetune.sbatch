@@ -32,7 +32,7 @@
 #SBATCH --ntasks-per-node=1
 #SBATCH --gpus-per-node=h100:2
 #SBATCH --cpus-per-task=12
-#SBATCH --mem=64G
+#SBATCH --mem=128G
 #SBATCH --time=12:00:00
 #SBATCH --output=/project/6028519/natashay/molmoact2/experiments/ft_%j.out
 
@@ -55,9 +55,9 @@ KEEP_CHECKPOINTS=20
 SEQ_LEN=2100                                  # fixed sequence length used when packing (depth mode); ignored otherwise
 
 # --- W&B (set USE_WANDB=1 and export WANDB_API_KEY to log to Weights & Biases) ---
-USE_WANDB=0
+USE_WANDB=1
 WANDB_PROJECT_NAME="molmoact2"
-WANDB_ENTITY_NAME=""natashayang04-university-of-toronto""
+WANDB_ENTITY_NAME="natashayang04-university-of-toronto"
 
 ENABLE_DEPTH=1
 # =============================================================================
